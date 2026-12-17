@@ -1,0 +1,12 @@
+{
+  "name": "counterclose-demo-checks",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node test.js",
+    "test:browser": "node browser-smoke.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

@@ -2,7 +2,7 @@ name: CounterClose checks
 
 on:
   push:
-    branches: [main, ci/cloud-tests]
+    branches: [main, ci/cloud-tests, ci/browser-smoke]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -25,3 +25,7 @@ jobs:
           node --check core.js
           node --check ui.js
           node test.js
+      - name: Install pinned browser test dependency
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check the demo in headless Chrome
+        run: npm run test:browser
